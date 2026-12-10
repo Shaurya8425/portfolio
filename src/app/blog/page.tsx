@@ -5,13 +5,13 @@ export default function BlogListPage() {
   const blogs = getAllBlogs();
 
   return (
-    <div className='mx-auto max-w-4xl'>
+    <div className='page-content page-blog-list'>
       <p className='eyebrow mb-3'>Notes from the build log</p>
       <h1 className='mb-3 text-5xl font-black tracking-tight'>Writing on the web.</h1>
       <p className='mb-12 max-w-2xl text-lg text-[var(--muted)]'>Lessons, experiments, and practical notes from building full-stack products.</p>
-      <ul className='space-y-4'>
+      <ul className='page-section blog-list'>
         {blogs.map((blog) => (
-          <li key={blog.slug} className='surface p-6 transition-transform hover:-translate-y-1'>
+          <li key={blog.slug} className='blog-list-item'>
             <Link
               href={`/blog/${blog.slug}`}
               className='text-2xl font-black text-[var(--foreground)] hover:text-primary-dark dark:hover:text-primary'

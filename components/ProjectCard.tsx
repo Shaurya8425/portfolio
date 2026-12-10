@@ -15,14 +15,14 @@ export type Project = {
 
 export default function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className='surface group overflow-hidden transition-transform hover:-translate-y-1'>
-      <div className='relative h-56 overflow-hidden border-b border-[var(--line)] bg-[#dfe7dc] dark:bg-[#202b24]'>
+    <article className='project-card group'>
+      <div className='project-image relative h-56 overflow-hidden'>
         {project.image ? (
           <Image
             src={project.image}
             alt={`${project.title} homepage preview`}
             fill
-            sizes='(max-width: 768px) 100vw, 33vw'
+            sizes='(max-width: 600px) 100vw, 50vw'
             className='object-cover object-top transition-transform duration-500 group-hover:scale-105'
             placeholder={project.blurDataURL ? 'blur' : 'empty'}
             blurDataURL={project.blurDataURL}
@@ -34,7 +34,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           <FiArrowUpRight className='h-4 w-4' />
         </a>
       </div>
-      <div className='p-6'>
+      <div className='project-card-content'>
         <div className='flex items-start justify-between gap-4'>
           <div><p className='eyebrow mb-2'>{project.period ?? "Project"}</p><h3 className='text-2xl font-black'>{project.title}</h3></div>
           <a href={project.github} target='_blank' rel='noopener noreferrer' aria-label={`${project.title} GitHub repository`} className='text-[var(--muted)] hover:text-primary-dark'><FiGithub className='h-5 w-5' /></a>

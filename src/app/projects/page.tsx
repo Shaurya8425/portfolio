@@ -40,11 +40,11 @@ const projects = [
 
 export default function ProjectsPage() {
   return (
-    <div className='mx-auto max-w-6xl'>
+    <div className='page-content page-projects'>
       <p className='eyebrow mb-3'>Selected work</p>
       <h2 className='mb-3 text-5xl font-black tracking-tight'>Things I’ve shipped.</h2>
       <p className='mb-12 max-w-xl text-lg text-[var(--muted)]'>A handful of projects where product thinking, engineering, and a healthy amount of iteration meet.</p>
-      <div className='grid gap-8 sm:grid-cols-2 lg:grid-cols-3'>
+      <div className='page-section project-grid'>
         {projects.map((p) => (
           <ProjectCard key={p.title} project={p} />
         ))}

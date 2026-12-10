@@ -62,6 +62,6 @@ Once everything was ready, I pushed the code to GitHub and connected my reposito
 
 Feel free to fork my repo and start customizing it for your own personal brand!
 
-**Live Site → [shaurya.space](https://byshaurya.com)**
+**Live Site → [byshaurya.com](https://byshaurya.com)**
 
 **GitHub Repo → [github.com/Shaurya8425/portfolio](https://github.com/Shaurya8425/portfolio)**

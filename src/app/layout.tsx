@@ -1,3 +1,5 @@
+// Next.js processes this stylesheet; suppress TS when CSS module declarations are unavailable.
+// @ts-ignore
 import "./globals.css";
 import { Inter } from "next/font/google";
 import Navbar from "../../components/Navbar";
@@ -46,9 +48,11 @@ export default function RootLayout({
     <html lang='en' suppressHydrationWarning>
       <body className={inter.className}>
         <ThemeProvider attribute='class' defaultTheme='system' enableSystem>
-          <Navbar />
-          <main className='min-h-screen px-5 sm:px-8 pt-28'>{children}</main>
-          <Footer />
+          <div className='site-frame'>
+            <Navbar />
+            <main className='site-main'>{children}</main>
+            <Footer />
+          </div>
           <Toaster richColors position='top-center' /> {/* ✅ Add this line */}
         </ThemeProvider>
       </body>

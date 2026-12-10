@@ -14,7 +14,7 @@ const StatCard = ({
   value: string | number;
   className?: string;
 }) => (
-  <div className={`surface p-5 transition-transform duration-200 hover:-translate-y-1 ${className}`}>
+  <div className={`glance-stat-cell transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/5 ${className}`}>
     <div className='card-content flex flex-col justify-between'>
       <h3 className='text-sm font-bold uppercase tracking-wider text-[var(--muted)]'>
         {title}
@@ -54,12 +54,12 @@ async function page() {
     },
   ];
   return (
-    <div className='glance-content mx-auto max-w-6xl'>
+    <div className='page-content page-glance glance-content'>
       <div className='mb-10'><p className='eyebrow mb-3'>Behind the scenes</p><h1 className='text-5xl font-black tracking-tight'>A quick glance.</h1><p className='mt-3 max-w-xl text-lg text-[var(--muted)]'>A live snapshot of my open-source activity and the numbers behind it.</p></div>
       <ContributionGraph initialContributions={contributions} />
 
-      <div className='mb-8 mt-2'>
-        <div className='grid grid-cols-1 gap-4 card-container md:grid-cols-2'>
+      <section className='page-section glance-stats'>
+        <div className='glance-stats-grid'>
           {pickGithubStats.map((card, index) => (
             <StatCard
               key={index}
@@ -68,7 +68,7 @@ async function page() {
             />
           ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 }
