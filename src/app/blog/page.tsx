@@ -6,9 +6,11 @@ export default function BlogListPage() {
 
   return (
     <div className='page-content page-blog-list'>
-      <p className='eyebrow mb-3'>Notes from the build log</p>
-      <h1 className='mb-3 text-5xl font-black tracking-tight'>Writing on the web.</h1>
-      <p className='mb-12 max-w-2xl text-lg text-[var(--muted)]'>Lessons, experiments, and practical notes from building full-stack products.</p>
+      <div className='page-intro mb-12'>
+        <p className='eyebrow mb-3'>Notes from the build log</p>
+        <h1 className='mb-3 text-5xl font-black tracking-tight'>Writing on the web.</h1>
+        <p className='max-w-2xl text-lg text-[var(--muted)]'>Lessons, experiments, and practical notes from building full-stack products.</p>
+      </div>
       <ul className='page-section blog-list'>
         {blogs.map((blog) => (
           <li key={blog.slug} className='blog-list-item'>

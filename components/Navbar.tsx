@@ -33,7 +33,7 @@ export default function Navbar() {
     <nav className='site-header'>
       <div className='site-nav-inner'>
         <Link href='/' className='text-lg font-black tracking-tight'>
-          byshaurya<span className='text-primary'>.</span>com
+          byshaurya<span className='text-primary-dark'>.</span>com
         </Link>
 
         {/* Desktop Nav */}
