@@ -222,6 +222,8 @@ body::before {
 
 .site-nav-link {
   color: color-mix(in srgb, var(--foreground) 72%, transparent);
+  border: 0;
+  outline: 0;
 }
 
 .site-nav-link:hover,
@@ -232,6 +234,11 @@ body::before {
 
 .site-nav-link.is-active {
   color: var(--foreground);
+  box-shadow: inset 0 -2px 0 var(--primary-dark);
+}
+
+.site-nav-link:focus-visible {
+  outline: none;
   box-shadow: inset 0 -2px 0 var(--primary-dark);
 }
 
@@ -549,6 +556,61 @@ body::before {
 .grid-paper {
   background-image: linear-gradient(to right, var(--grid-tint) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-tint) 1px, transparent 1px);
   background-size: 2.4rem 2.4rem;
+}
+
+.site-frame:not(:has(.page-home)) {
+  border-inline: 0;
+}
+
+.site-frame:not(:has(.page-home)) .site-header,
+.site-frame:not(:has(.page-home)) .site-footer {
+  border: 0;
+}
+
+.site-frame:not(:has(.page-home)) .site-header::before,
+.site-frame:not(:has(.page-home)) .site-header::after,
+.site-frame:not(:has(.page-home)) .site-footer::before,
+.site-frame:not(:has(.page-home)) .site-footer::after,
+.site-frame:not(:has(.page-home)) .page-section::before,
+.site-frame:not(:has(.page-home)) .page-section::after {
+  content: none;
+}
+
+.site-frame:has(.page-home) .site-header::before,
+.site-frame:has(.page-home) .site-header::after {
+  display: none;
+}
+
+.page-content .page-section {
+  border-top: 1px solid var(--line);
+}
+
+.page-content.page-about .surface + .surface {
+  border-top: 1px solid var(--line);
+}
+
+.site-frame:not(:has(.page-home)) .surface,
+.site-frame:not(:has(.page-home)) .education-cell,
+.site-frame:not(:has(.page-home)) .skills-cell,
+.site-frame:not(:has(.page-home)) .glance-stat-cell,
+.site-frame:not(:has(.page-home)) .project-card {
+  border: 0;
+}
+
+.site-frame:not(:has(.page-home)) .project-image {
+  border-bottom: 0;
+}
+
+.site-frame:not(:has(.page-home)) .education-cell:not(:nth-child(3n)),
+.site-frame:not(:has(.page-home)) .skills-cell:nth-child(odd):not(:last-child),
+.site-frame:not(:has(.page-home)) .glance-stat-cell:nth-child(odd):not(:last-child),
+.site-frame:not(:has(.page-home)) .project-card:nth-child(odd):not(:last-child) {
+  border-right: 0;
+}
+
+.site-frame:not(:has(.page-home)) .contact-form {
+  border: 0;
+  padding-left: 0;
 }
 
 @media (max-width: 599px) {
