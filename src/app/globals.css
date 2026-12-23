@@ -226,7 +226,10 @@ body::before {
   outline: 0;
 }
 
-.site-nav-link:hover,
+.site-nav-link:hover {
+  color: var(--foreground);
+}
+
 .site-mobile-link:hover {
   color: var(--foreground);
   background: color-mix(in srgb, var(--foreground) 6%, transparent);
@@ -416,7 +419,8 @@ body::before {
   overflow-wrap: anywhere;
 }
 
-.prose > * {
+.page-blog-post .prose > * {
+  width: 100%;
   max-width: 52rem;
   margin-inline: auto;
 }
